@@ -45,7 +45,11 @@ class WorkoutExerciseCreateSchema(Schema):
 
     @validates_schema
     def validate_workout_exercise(self, data, **kwargs):
-        if not data.get("reps") and not data.get("sets") and not data.get("duration_seconds"):
+        if (
+            data.get("reps") is None
+            and data.get("sets") is None
+            and data.get("duration_seconds") is None
+        ):
             raise ValidationError(
                 "At least one of reps, sets, or duration_seconds must be provided."
             )
